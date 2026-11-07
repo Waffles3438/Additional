@@ -198,19 +198,6 @@ public class AbyssAPIUtils {
         String tag = guildObject.has("tag")
                 ? guildObject.get("tag").getAsString()
                 : null;
-
-        if(tag != null) {
-            tag = tag.replace("âœ§", "✧")
-                    .replace("Î˜", "Θ")
-                    .replace("âœŒ", "✌")
-                    .replace("âœ¿", "✿")
-                    .replace("âœª", "✪")
-                    .replace("âžŠ", "➊")
-                    .replace("âœ–", "✖")
-                    .replaceAll("â?¤", "❤")
-                    .replace("âœ“", "✓")
-                    .replaceAll("[^a-zA-Z0-9✧θ✌✿✪➊✖❤✓]", "");
-        }
         
         String tagColor = guildObject.has("tagColor")
                 ? guildObject.get("tagColor").getAsString()
