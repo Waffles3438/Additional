@@ -1,7 +1,7 @@
 plugins {
     java
-    id("fabric-loom") version "1.17.21"
-    id("ploceus") version "1.17.7"
+    id("fabric-loom") version "1.19.4"
+    id("ploceus") version "1.19.2"
 }
 
 group = "me.waffles"
@@ -25,6 +25,8 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:${property("loader.version")}")
     ploceus.dependOsl(property("osl.version").toString())
     modImplementation("org.polyfrost.oneconfig:1.8.9-ornithe:${property("oneconfig.version")}")
+    // OneConfig 1.9.0 depends on PolyCompose; pin the latest release.
+    modImplementation("org.polyfrost:polycompose-1.8.9-ornithe:${property("polycompose.version")}")
     testImplementation("junit:junit:4.13.2")
 }
 
