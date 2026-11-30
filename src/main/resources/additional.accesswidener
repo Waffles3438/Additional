@@ -11,3 +11,15 @@ accessible field net/minecraft/client/render/platform/GlStateManager BLEND Lnet/
 accessible field net/minecraft/client/render/platform/GlStateManager DEPTH Lnet/minecraft/client/render/platform/GlStateManager$Depth;
 accessible field net/minecraft/client/render/platform/GlStateManager texture I
 accessible field net/minecraft/client/render/platform/GlStateManager TEXTURES [Lnet/minecraft/client/render/platform/GlStateManager$Texture;
+
+# Cached states covered by the ESP pass's glPushAttrib(CURRENT | COLOR_BUFFER).
+accessible class net/minecraft/client/render/platform/GlStateManager$Alpha
+accessible class net/minecraft/client/render/platform/GlStateManager$Color
+accessible class net/minecraft/client/render/platform/GlStateManager$ColorMask
+accessible class net/minecraft/client/render/platform/GlStateManager$ColorLogicOp
+accessible class net/minecraft/client/render/platform/GlStateManager$Clear
+accessible field net/minecraft/client/render/platform/GlStateManager ALPHA_TEST Lnet/minecraft/client/render/platform/GlStateManager$Alpha;
+accessible field net/minecraft/client/render/platform/GlStateManager COLOR Lnet/minecraft/client/render/platform/GlStateManager$Color;
+accessible field net/minecraft/client/render/platform/GlStateManager COLOR_MASK Lnet/minecraft/client/render/platform/GlStateManager$ColorMask;
+accessible field net/minecraft/client/render/platform/GlStateManager COLOR_LOGIC Lnet/minecraft/client/render/platform/GlStateManager$ColorLogicOp;
+accessible field net/minecraft/client/render/platform/GlStateManager CLEAR Lnet/minecraft/client/render/platform/GlStateManager$Clear;

@@ -15,11 +15,8 @@ import net.minecraft.client.render.platform.GlStateManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.living.LivingEntity;
 import net.minecraft.entity.living.player.PlayerEntity;
-import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL14;
 
-import java.nio.FloatBuffer;
 import java.util.List;
 
 public class NameTagESP {
@@ -172,7 +169,6 @@ public class NameTagESP {
                 hideNextText = false;
                 widthRenderer = null;
                 widthText = null;
-                previous.restoreLightmap();
                 mc.gameRenderer.disableLightMap();
                 GlStateManager.popMatrix();
                 previous.restore();
@@ -180,40 +176,56 @@ public class NameTagESP {
         }
     }
 
-    /** Restore GL state through Minecraft's cache after the label-only pass. */
+    /**
+     * Restores GL state after the label-only pass without reading anything back
+     * from the driver: glGet* forces a CPU/GPU sync, which is costly with threaded
+     * drivers. Values Minecraft's cache cannot vouch for (current color, lightmap
+     * coordinates, and blend alpha factors that vanilla blendFunc leaves stale) are
+     * saved with glPushAttrib instead. Every cached state in the pushed groups is
+     * reset through GlStateManager to its prior cached value, then glPopAttrib puts
+     * the real GL values back, so the cache and GL both end exactly as they began.
+     */
     private static final class RenderState {
-        private int activeTexture, depthFunc, srcRgb, dstRgb, srcAlpha, dstAlpha;
-        private boolean lighting, blend, depth, depthMask, texture, lightmapTexture;
-        private final FloatBuffer color = BufferUtils.createFloatBuffer(4);
-        private final FloatBuffer light = BufferUtils.createFloatBuffer(4);
+        private static final int PUSHED_BITS = GL11.GL_CURRENT_BIT | GL11.GL_COLOR_BUFFER_BIT;
+
+        private int activeTexture, depthFunc, srcRgb, dstRgb, srcAlpha, dstAlpha, alphaFunc, logicOp;
+        private float alphaRef, red, green, blue, alpha, clearRed, clearGreen, clearBlue, clearAlpha;
+        private boolean lighting, blend, depth, depthMask, texture, lightmapTexture, alphaTest, logicOpEnabled;
+        private boolean maskRed, maskGreen, maskBlue, maskAlpha;
 
         private void capture() {
-            // These states are tracked by Minecraft and restored through the
-            // same cache. Color and light coordinates can be changed directly
-            // by vertex/renderer code. Vanilla blendFunc also leaves its cached
-            // alpha factors stale, so query those four actual GL values.
             activeTexture = GLX.GL_TEXTURE0 + GlStateManager.texture;
             lighting = GlStateManager.LIGHTING.enabled;
-            blend = GlStateManager.BLEND.state.enabled;
             depth = GlStateManager.DEPTH.state.enabled;
             depthMask = GlStateManager.DEPTH.mask;
             depthFunc = GlStateManager.DEPTH.func;
             texture = GlStateManager.TEXTURES[0].state.enabled;
             lightmapTexture = GlStateManager.TEXTURES[1].state.enabled;
+            // Cached states in the COLOR_BUFFER_BIT group.
+            blend = GlStateManager.BLEND.state.enabled;
             srcRgb = GlStateManager.BLEND.sfactorRGB;
             dstRgb = GlStateManager.BLEND.dfactorRGB;
-            srcAlpha = GL11.glGetInteger(GL14.GL_BLEND_SRC_ALPHA);
-            dstAlpha = GL11.glGetInteger(GL14.GL_BLEND_DST_ALPHA);
-            color.clear();
-            light.clear();
-            GL11.glGetFloatv(GL11.GL_CURRENT_COLOR, color);
-            GlStateManager.activeTexture(GLX.GL_TEXTURE1);
-            GL11.glGetFloatv(GL11.GL_CURRENT_TEXTURE_COORDS, light);
-            GlStateManager.activeTexture(activeTexture);
-        }
-
-        private void restoreLightmap() {
-            GLX.multiTexCoord2f(GLX.GL_TEXTURE1, light.get(0), light.get(1));
+            srcAlpha = GlStateManager.BLEND.sfactorAlpha;
+            dstAlpha = GlStateManager.BLEND.dfactorAlpha;
+            alphaTest = GlStateManager.ALPHA_TEST.state.enabled;
+            alphaFunc = GlStateManager.ALPHA_TEST.func;
+            alphaRef = GlStateManager.ALPHA_TEST.ref;
+            logicOpEnabled = GlStateManager.COLOR_LOGIC.state.enabled;
+            logicOp = GlStateManager.COLOR_LOGIC.op;
+            maskRed = GlStateManager.COLOR_MASK.r;
+            maskGreen = GlStateManager.COLOR_MASK.g;
+            maskBlue = GlStateManager.COLOR_MASK.b;
+            maskAlpha = GlStateManager.COLOR_MASK.a;
+            clearRed = GlStateManager.CLEAR.color.r;
+            clearGreen = GlStateManager.CLEAR.color.g;
+            clearBlue = GlStateManager.CLEAR.color.b;
+            clearAlpha = GlStateManager.CLEAR.color.a;
+            // Cached state in the CURRENT_BIT group.
+            red = GlStateManager.COLOR.r;
+            green = GlStateManager.COLOR.g;
+            blue = GlStateManager.COLOR.b;
+            alpha = GlStateManager.COLOR.a;
+            GL11.glPushAttrib(PUSHED_BITS);
         }
 
         private void restore() {
@@ -221,14 +233,23 @@ public class NameTagESP {
             if (lightmapTexture) GlStateManager.enableTexture(); else GlStateManager.disableTexture();
             GlStateManager.activeTexture(GLX.GL_TEXTURE0);
             if (lighting) GlStateManager.enableLighting(); else GlStateManager.disableLighting();
-            if (blend) GlStateManager.enableBlend(); else GlStateManager.disableBlend();
             if (depth) GlStateManager.enableDepthTest(); else GlStateManager.disableDepthTest();
             if (texture) GlStateManager.enableTexture(); else GlStateManager.disableTexture();
             GlStateManager.depthMask(depthMask);
             GlStateManager.depthFunc(depthFunc);
-            GlStateManager.blendFuncSeparate(srcRgb, dstRgb, srcAlpha, dstAlpha);
-            GlStateManager.color4f(color.get(0), color.get(1), color.get(2), color.get(3));
             GlStateManager.activeTexture(activeTexture);
+            // Bring the cache back first; each call is skipped when unchanged.
+            if (blend) GlStateManager.enableBlend(); else GlStateManager.disableBlend();
+            GlStateManager.blendFuncSeparate(srcRgb, dstRgb, srcAlpha, dstAlpha);
+            if (alphaTest) GlStateManager.enableAlphaTest(); else GlStateManager.disableAlphaTest();
+            GlStateManager.alphaFunc(alphaFunc, alphaRef);
+            if (logicOpEnabled) GlStateManager.enableColorLogicOp(); else GlStateManager.disableColorLogicOp();
+            GlStateManager.logicOp(logicOp);
+            GlStateManager.colorMask(maskRed, maskGreen, maskBlue, maskAlpha);
+            GlStateManager.clearColor(clearRed, clearGreen, clearBlue, clearAlpha);
+            GlStateManager.color4f(red, green, blue, alpha);
+            // Then the actual GL values, including any the cache had wrong.
+            GL11.glPopAttrib();
         }
     }
 

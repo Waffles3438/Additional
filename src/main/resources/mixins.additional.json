@@ -15,6 +15,7 @@
     "PolyNametagCompatMixin",
     "GlStateManagerMixin",
     "TextRendererMixin",
+    "TextRendererFormattingMixin",
     "MinecraftMixin",
     "GameRendererMixin"
   ]
