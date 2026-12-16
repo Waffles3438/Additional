@@ -3,7 +3,7 @@
   "id": "additional",
   "version": "${version}",
   "name": "Additional",
-  "description": "Nametag additions, no jump delay, and Hypixel Bedwars and Duels stats.",
+  "description": "Nametag additions and no jump delay.",
   "authors": ["iAT3"],
   "environment": "client",
   "entrypoints": { "client": ["me.waffles.additional.Additional"] },

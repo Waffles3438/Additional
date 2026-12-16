@@ -8,7 +8,7 @@ Use an [Ornithe 1.8.9 instance](https://ornithemc.net/). Run it with **Java 25 o
 
 Open OneConfig with Right Shift and select Additional. The default nametag toggle is **C**. Features include no jump delay, sneaking/invisible nametags, extended nametag range, and nametags behind walls. Legit Mode preserves vanilla nametag positioning while the nametag master switch is off.
 
-Use `/bw [username]` for Bedwars stats and `/d [username]` for Duels stats. Omitting the username checks your own account. Both commands suggest tab-list players and accept other valid usernames. Stats expire after five minutes; the Clear Cache button also invalidates outstanding lookups.
+The `/bw` and `/d` stats commands moved to [StatsOverlay](https://github.com/Waffles3438/StatsOverlay) 0.4.0 in Additional 5.0.0. Install StatsOverlay for them, and update Additional too, because 4.x registers the same commands.
 
 ## Building and development
 
@@ -19,7 +19,7 @@ Install JDK 25 and point `JAVA_HOME` to it. Gradle 9.5.0, Fabric Loom, and Ornit
 ./gradlew.bat runClient
 ```
 
-On Linux/macOS use `./gradlew` instead. The distributable is `build/libs/additional-3.1.2+mc1.8.9-ornithe.jar`; the sources jar is for development. Runtime dependencies are installed separately, and Gradle supplies them automatically for `runClient`.
+On Linux/macOS use `./gradlew` instead. The distributable is `build/libs/additional-5.0.0+mc1.8.9-ornithe.jar`; the sources jar is for development. Runtime dependencies are installed separately, and Gradle supplies them automatically for `runClient`.
 
 ## Port compatibility
 

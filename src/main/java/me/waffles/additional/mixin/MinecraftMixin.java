@@ -13,8 +13,6 @@ public abstract class MinecraftMixin {
     @Inject(method = "tick", at = @At("HEAD"))
     private void additional$tickStart(CallbackInfo ci) { Additional.tickStart(); }
 
-    @Inject(method = "tick", at = @At("RETURN"))
-    private void additional$tickEnd(CallbackInfo ci) { Additional.tickEnd(); }
 
     @Inject(method = "setWorld(Lnet/minecraft/client/world/ClientWorld;Ljava/lang/String;)V", at = @At("HEAD"))
     private void additional$worldChanged(ClientWorld world, String message, CallbackInfo ci) {

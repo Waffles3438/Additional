@@ -24,8 +24,8 @@ The comparison fixes the name-text cache cadence to one refresh per twelve rende
 - Store bot classification on the entity, using a world generation to invalidate it. Missing tab entries remain retryable. This removes repeated UUID hashing and concurrent-map reads and lets departed-player caches be reclaimed with their entities.
 - Filter and render in one scan; prepare the GL pass only for a visible, in-range player. Reuse existing frustum/dispatcher state, buffers and GL state restoration. Cache duplicate font-width calculations only within the pass.
 - Remove callback-result allocation from the optional PolyNametag sneaking-style hook, preserving the shift fix and the read-only ESP depth guard.
-- Share in-flight UUID loads, reuse validated provider JSON across stats/profile parsers, reuse the immutable request coordinator, and remove redundant synchronization from lookup reference counts already protected by a monitor.
-- Reuse fixed fallback-provider regexes and compare autocomplete prefixes without allocating lowercase copies for each tab-list name.
+- (Stats commands, moved to StatsOverlay in 5.0.0.) Share in-flight UUID loads, reuse validated provider JSON across stats/profile parsers, reuse the immutable request coordinator, and remove redundant synchronization from lookup reference counts already protected by a monitor.
+- (Stats commands, moved to StatsOverlay in 5.0.0.) Reuse fixed fallback-provider regexes and compare autocomplete prefixes without allocating lowercase copies for each tab-list name.
 
 Names produced by another mod's per-frame animation are sampled at client-tick rate. PolyNametag's renderer-level colors, scale, backgrounds and shadows remain live. Glyph drawing still scales with the number and length of visible labels; batching or replacing that renderer would require a separate compatibility design.
 

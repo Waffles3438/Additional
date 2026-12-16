@@ -8,7 +8,6 @@ import org.polyfrost.oneconfig.api.ui.v1.keybind.KeybindHelper;
 import org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind;
 
 import me.waffles.additional.Additional;
-import me.waffles.additional.api.StatsProviderUtils;
 
 public class ModConfig extends Config {
     @Switch(title = "Enable nametag features", category = "Quality of Life", subcategory = "Nametags")
@@ -83,20 +82,6 @@ public class ModConfig extends Config {
     public static boolean isLegitModeActive() {
         return legitMode && !masterSwitch;
     }
-
-    @Button(
-            title = "Clear cache",
-            description = "Stats expire after 5 minutes and refresh on the next lookup.",
-            category = "Stat Checking"
-    )
-    public void clearCache() {
-        StatsProviderUtils.invalidateCacheGeneration();
-        Additional.bedwarsStatsList.invalidateAll();
-        Additional.duelsStatsList.invalidateAll();
-        Additional.playerProfileList.invalidateAll();
-        Notifications.info("Additional", "Cleared player cache", 3000f);
-    }
-
 
     private static void toggleNametags() {
         Additional.config.getProperty("masterSwitch").setAs(!masterSwitch);
