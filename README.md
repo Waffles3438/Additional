@@ -6,7 +6,7 @@ Client-side quality-of-life features for **Minecraft 1.8.9 on Ornithe**, using *
 
 Use an [Ornithe 1.8.9 instance](https://ornithemc.net/). Run it with **Java 25 or newer**, and install the Ornithe versions of [OneConfig](https://modrinth.com/mod/oneconfig) **1.2.18 or newer** and [Ornithe Standard Libraries](https://modrinth.com/mod/osl) **0.21.1 or newer**, including OneConfig's required dependencies (such as Pylon). Copy the built Additional jar into the instance's `mods` folder.
 
-Open OneConfig with Right Shift and select Additional. The default nametag toggle is **C**. Features include no jump delay, sneaking/invisible nametags, extended nametag range, and nametags behind walls. Legit Mode preserves vanilla nametag positioning while the nametag master switch is off.
+Open OneConfig with Right Shift and select Additional. The default nametag toggle is **C**. Features include no jump delay, sneaking/invisible nametags, extended nametag range, nametags behind walls, and a fireball tracker that shows the distance to fireballs in flight, with arrows around the crosshair for ones out of view. Legit Mode preserves vanilla nametag positioning while the nametag master switch is off.
 
 The `/bw` and `/d` stats commands moved to [StatsOverlay](https://github.com/Waffles3438/StatsOverlay) 0.4.0 in Additional 5.0.0. Install StatsOverlay for them, and update Additional too, because 4.x registers the same commands.
 

@@ -2,6 +2,7 @@ package me.waffles.additional;
 
 import me.waffles.additional.config.ModConfig;
 import me.waffles.additional.mixin.EntityLivingBaseAccessor;
+import me.waffles.additional.render.FireballTracker;
 import me.waffles.additional.util.BotUtils;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
@@ -25,11 +26,13 @@ public class Additional implements ClientModInitializer {
             EntityLivingBaseAccessor player = (EntityLivingBaseAccessor) minecraft.player;
             if (player.getJumpTicks() > ModConfig.jumpTicks) player.setJumpTicks(ModConfig.jumpTicks);
         }
+        if (config != null) FireballTracker.tick();
     }
 
     public static void worldChanged() {
         // Includes lobby/game transfers and disconnects.
         BotUtils.clearCache();
+        FireballTracker.clear();
         nametagTextTick++;
     }
 }
